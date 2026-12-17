@@ -1,0 +1,13 @@
+{
+  "modelo": "RNN",
+  "archivo": "models/02_RNN.pt",
+  "mejor_promedio": "GRU",
+  "empatados": [
+    "GRU",
+    "RNN",
+    "LSTM"
+  ],
+  "criterio": "el más pequeño entre los modelos no significativamente peores que el de mayor accuracy media (alfa=0.05, Wilcoxon-Holm por semilla y McNemar-Holm por video)",
+  "test_accuracy_media": 0.786,
+  "parametros": 22280
+}
