@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'wasm-unsafe-eval'; object-src 'self'">
+<title>Señas ASL</title>
+<link rel="icon" href="icons/icon32.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="barra">
+  <h1>Señas ASL <span class="sub">clasificador en vivo</span></h1>
+  <div class="controles">
+    <label>Modelo
+      <select id="modelo"></select>
+    </label>
+    <label>Fuente
+      <select id="fuente">
+        <option value="camara_frontal">Cámara frontal</option>
+        <option value="camara_trasera">Cámara trasera</option>
+        <option value="archivo">Archivo de video</option>
+      </select>
+    </label>
+    <input type="file" id="archivo" accept="video/*" hidden>
+    <label class="umbral">Umbral <output id="umbralTxt">70%</output>
+      <input type="range" id="umbral" min="40" max="95" step="5" value="70">
+    </label>
+    <button id="btnIniciar" class="primario" disabled>Cargando…</button>
+    <button id="btnLimpiar">Limpiar</button>
+  </div>
+</header>
+
+<main class="contenido">
+  <section class="escena">
+    <div class="video-wrap" id="videoWrap">
+      <video id="video" playsinline muted></video>
+      <canvas id="lienzo"></canvas>
+      <div class="vacio" id="vacio"><span>Pulsa <b>Iniciar</b> para encender la cámara</span></div>
+    </div>
+    <div class="estado">
+      <span id="estado" class="pill espera">Inactivo</span>
+      <span id="fps" class="dato"></span>
+      <span id="infoModelo" class="dato"></span>
+    </div>
+    <div class="probs" id="probs" aria-label="Probabilidades de la última seña"></div>
+    <p class="ayuda">Haz una seña y luego baja las manos (fuera de cuadro o bajo la cintura): al terminar cada seña se clasifica.
+      Si ninguna clase alcanza el umbral, queda <i>sin clasificación</i>.</p>
+  </section>
+
+  <aside class="panel">
+    <h2>Detecciones</h2>
+    <ol id="detecciones" class="detecciones"></ol>
+  </aside>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
